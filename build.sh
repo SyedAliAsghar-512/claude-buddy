@@ -7,7 +7,7 @@ rm -rf "build/Touchbar Claude.app"   # the old name
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp assets/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
-swiftc -O -o "$APP/Contents/MacOS/ClaudeBuddy" Sources/*.swift -framework Cocoa
+swiftc -O -target "$(uname -m)-apple-macos12.0" -o "$APP/Contents/MacOS/ClaudeBuddy" Sources/*.swift -framework Cocoa
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
